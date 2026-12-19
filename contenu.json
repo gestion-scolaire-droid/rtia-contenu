@@ -1,0 +1,19 @@
+{
+  "nom": "Radio Télévision IA Afrique",
+  "flashs": [
+    {
+      "titre": "Le numérique au service de l'éducation en Afrique",
+      "langue": "francais",
+      "date": "2026-11-28",
+      "audio": "https://raw.githubusercontent.com/gestion-scolaire-droid/rtia-contenu/main/audio/1_francais_20261128_0109.mp3",
+      "video": "https://raw.githubusercontent.com/gestion-scolaire-droid/rtia-contenu/main/video/1_francais_20261128_0109.mp4"
+    },
+    {
+      "titre": "Le numérique au service de l'éducation en Afrique",
+      "langue": "dioula",
+      "date": "2026-11-28",
+      "audio": "https://raw.githubusercontent.com/gestion-scolaire-droid/rtia-contenu/main/audio/3_dioula_20261128_0112.mp3",
+      "video": "https://raw.githubusercontent.com/gestion-scolaire-droid/rtia-contenu/main/video/3_dioula_20261128_0112.mp4"
+    }
+  ]
+}
