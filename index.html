@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTIA Radio</title>
+<style>
+body{font-family:sans-serif;background:#111;color:#fff;text-align:center;padding:30px}
+h1{color:#e0b040}
+button{font-size:22px;padding:16px 36px;border:0;border-radius:40px;background:#e0b040;color:#111}
+</style>
+</head>
+<body>
+<h1>📻 RTIA</h1>
+<p>Radio Télévision IA Afrique</p>
+<button id="b" disabled>Chargement…</button>
+<p id="t"></p>
+<audio id="a"></audio>
+<script>
+const a = document.getElementById('a'), b = document.getElementById('b'), t = document.getElementById('t');
+let pistes = [], i = 0, marche = false;
+
+async function lire(f) {
+  const r = await fetch(f + '?v=' + Date.now());
+  if (!r.ok) throw 0;
+  return r.json();
+}
+function mp3(x, l = []) {
+  if (typeof x === 'string') { if (/\.mp3$/i.test(x)) l.push(x.split('/').pop()); }
+  else if (x && typeof x === 'object') Object.values(x).forEach(v => mp3(v, l));
+  return l;
+}
+function duree(src) {
+  return new Promise(ok => {
+    const s = new Audio();
+    s.preload = 'metadata';
+    s.onloadedmetadata = () => ok({src, d: s.duration});
+    s.onerror = () => ok(null);
+    s.src = src;
+  });
+}
+async function charger() {
+  let data;
+  try { data = await lire('radio.json'); }
+  catch (e) { data = await lire('contenu.json'); }
+  const liste = mp3(data).map(n => 'audio/' + n);
+  pistes = (await Promise.all(liste.map(duree))).filter(Boolean);
+  if (!pistes.length) throw 0;
+  b.disabled = false;
+  b.textContent = '▶ Écouter en direct';
+}
+function jouer(n, debut) {
+  i = n;
+  a.src = pistes[i].src;
+  a.onloadedmetadata = () => { a.currentTime = debut; };
+  a.play();
+  t.textContent = decodeURIComponent(pistes[i].src.slice(6, -4)).replace(/_/g, ' ');
+}
+function direct() {
+  const total = pistes.reduce((s, p) => s + p.d, 0);
+  let pos = (Date.now() / 1000) % total, n = 0;
+  while (pos >= pistes[n].d) { pos -= pistes[n].d; n++; }
+  jouer(n, pos);
+}
+b.onclick = () => {
+  marche = !marche;
+  if (marche) { direct(); b.textContent = '⏸ Arrêter'; }
+  else { a.pause(); b.textContent = '▶ Écouter en direct'; }
+};
+a.onended = () => jouer((i + 1) % pistes.length, 0);
+charger().catch(() => { b.textContent = 'Aucun son disponible'; });
+</script>
+</body>
+</html>
