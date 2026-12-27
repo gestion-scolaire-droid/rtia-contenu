@@ -14,6 +14,20 @@
       "date": "2026-11-28",
       "audio": "https://raw.githubusercontent.com/gestion-scolaire-droid/rtia-contenu/main/audio/3_dioula_20261128_0112.mp3",
       "video": "https://raw.githubusercontent.com/gestion-scolaire-droid/rtia-contenu/main/video/3_dioula_20261128_0112.mp4"
+    },
+    {
+      "titre": "Les vœux de RTIA pour la nouvelle année 2027",
+      "langue": "francais",
+      "date": "2026-12-26",
+      "audio": "https://raw.githubusercontent.com/gestion-scolaire-droid/rtia-contenu/main/audio/6_francais_20261226_2055.mp3",
+      "video": "https://raw.githubusercontent.com/gestion-scolaire-droid/rtia-contenu/main/video/6_francais_20261226_2055.mp4"
+    },
+    {
+      "titre": "Les vœux de RTIA pour la nouvelle année 2027",
+      "langue": "dioula",
+      "date": "2026-12-26",
+      "audio": "https://raw.githubusercontent.com/gestion-scolaire-droid/rtia-contenu/main/audio/7_dioula_20261226_2057.mp3",
+      "video": "https://raw.githubusercontent.com/gestion-scolaire-droid/rtia-contenu/main/video/7_dioula_20261226_2057.mp4"
     }
   ]
 }
